@@ -79,12 +79,12 @@ export default function Services({ scrollY }: ServicesProps) {
 
         {/* Decorative Realistic Snake Between Sections */}
         <div className="mt-24 flex justify-center">
-          <div className="w-80 h-40 animate-snake-wrap">
+          <div className="w-72 h-48 animate-snake-wrap rounded-lg overflow-hidden">
             <img
-              src="https://cdn.builder.io/api/v1/image/assets%2Fb0ceac0ba35043d391ca9de683e114b6%2F0eb719de4c4b4f35a41ea691b15b9e8c?format=webp&width=500"
-              alt="Decorative Snake"
-              className="w-full h-full object-contain opacity-60"
-              style={{ filter: "drop-shadow(1px 3px 5px rgba(0, 0, 0, 0.25))" }}
+              src="https://images.pexels.com/photos/5497576/pexels-photo-5497576.jpeg?w=500&q=80"
+              alt="Services Section Snake Divider"
+              className="w-full h-full object-cover opacity-65"
+              style={{ filter: "drop-shadow(2px 4px 8px rgba(0, 0, 0, 0.35))" }}
             />
           </div>
         </div>
