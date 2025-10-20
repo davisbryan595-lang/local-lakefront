@@ -36,12 +36,12 @@ export default function Contact({ scrollY }: ContactProps) {
   return (
     <section id="contact" className="relative py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-card/30 to-background overflow-hidden">
       {/* Decorative Snake Motif Near Form */}
-      <div className="absolute top-20 right-0 w-48 h-48 opacity-40 hidden lg:block animate-snake-breathe">
+      <div className="absolute top-24 right-0 w-56 h-56 opacity-45 hidden lg:block animate-snake-breathe rounded-lg overflow-hidden">
         <img
-          src="https://cdn.builder.io/api/v1/image/assets%2Fb0ceac0ba35043d391ca9de683e114b6%2F0eb719de4c4b4f35a41ea691b15b9e8c?format=webp&width=400"
+          src="https://images.pexels.com/photos/5497576/pexels-photo-5497576.jpeg?w=450&q=80"
           alt="Contact Section Snake"
-          className="w-full h-full object-contain"
-          style={{ filter: "drop-shadow(1px 2px 4px rgba(0, 0, 0, 0.2))" }}
+          className="w-full h-full object-cover"
+          style={{ filter: "drop-shadow(2px 4px 8px rgba(0, 0, 0, 0.3))" }}
         />
       </div>
 
