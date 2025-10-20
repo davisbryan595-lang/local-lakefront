@@ -87,11 +87,11 @@ export default function Gallery({ scrollY }: GalleryProps) {
               style={{ left: `${sliderPosition}%` }}
             >
               {/* Snake wrapping around divider */}
-              <div className="absolute top-1/2 -left-24 w-48 h-32 -translate-y-1/2 animate-snake-wrap rounded-lg overflow-hidden">
+              <div className="absolute top-1/2 -left-28 w-56 h-40 -translate-y-1/2 animate-snake-wrap">
                 <img
-                  src="https://images.pexels.com/photos/5497576/pexels-photo-5497576.jpeg?w=350&q=80"
+                  src="https://cdn.builder.io/api/v1/image/assets%2Fb0ceac0ba35043d391ca9de683e114b6%2Fdc44623aa4454ca48dc63fcf4926a4f9?format=webp&width=400"
                   alt="Gallery Slider Snake"
-                  className="w-full h-full object-cover opacity-70"
+                  className="w-full h-full object-contain opacity-75"
                   style={{ filter: "drop-shadow(2px 3px 6px rgba(0, 0, 0, 0.35))" }}
                 />
               </div>
