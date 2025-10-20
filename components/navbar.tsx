@@ -22,9 +22,9 @@ export default function Navbar({ scrollY }: NavbarProps) {
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 relative">
               <img
-                src="https://images.pexels.com/photos/5497576/pexels-photo-5497576.jpeg?w=200&q=80"
-                alt="Local Lakefront Logo - Snake"
-                className="w-full h-full object-cover rounded-lg"
+                src="https://cdn.builder.io/api/v1/image/assets%2Fb0ceac0ba35043d391ca9de683e114b6%2Fdc44623aa4454ca48dc63fcf4926a4f9?format=webp&width=200"
+                alt="Local Lakefront Logo - Cottonmouth Snake"
+                className="w-full h-full object-contain"
               />
             </div>
             <div className="hidden sm:block">
