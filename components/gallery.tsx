@@ -59,7 +59,7 @@ export default function Gallery({ scrollY }: GalleryProps) {
         </div>
 
         {/* Before/After Slider */}
-        <div className="mb-12">
+        <div className="mb-12 relative">
           <div
             className="relative w-full h-96 rounded-xl overflow-hidden border-2 border-primary/30 cursor-col-resize group"
             onClick={handleSliderChange}
@@ -81,11 +81,47 @@ export default function Gallery({ scrollY }: GalleryProps) {
               />
             </div>
 
-            {/* Slider Handle */}
+            {/* Slider Handle with Snake Wrapping */}
             <div
               className="absolute top-0 bottom-0 w-1 bg-primary cursor-col-resize group-hover:w-2 transition-all"
               style={{ left: `${sliderPosition}%` }}
             >
+              {/* Snake wrapping around divider */}
+              <div className="absolute top-1/2 -left-16 w-32 h-20 -translate-y-1/2">
+                <svg viewBox="0 0 80 100" className="w-full h-full animate-snake-wrap" fill="none" preserveAspectRatio="xMidYMid meet">
+                  <defs>
+                    <linearGradient id="sliderSnakeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#3d6b6b" />
+                      <stop offset="50%" stopColor="#2d5a5a" />
+                      <stop offset="100%" stopColor="#1a3a3a" />
+                    </linearGradient>
+                  </defs>
+
+                  {/* Snake coil around divider */}
+                  <path d="M 60 20 Q 50 15 45 30 Q 42 45 55 50 Q 65 52 70 40 Q 72 28 65 22"
+                    fill="url(#sliderSnakeGrad)" opacity="0.85" />
+
+                  {/* Snake extending along divider */}
+                  <path d="M 55 50 Q 52 65 60 80" stroke="url(#sliderSnakeGrad)" strokeWidth="2.5" opacity="0.7" />
+
+                  {/* Head detail */}
+                  <g className="animate-snake-head-sway" style={{ transformOrigin: "70px 40px" }}>
+                    <ellipse cx="70" cy="40" rx="5" ry="4" fill="url(#sliderSnakeGrad)" opacity="0.90" />
+                    <g className="animate-snake-eye-blink">
+                      <circle cx="74" cy="39" r="0.8" fill="currentColor" className="text-primary" />
+                    </g>
+                  </g>
+
+                  {/* Scale texture */}
+                  <g opacity="0.12">
+                    <circle cx="50" cy="32" r="0.8" fill="currentColor" className="text-primary" />
+                    <circle cx="58" cy="48" r="0.7" fill="currentColor" className="text-primary" />
+                    <circle cx="55" cy="65" r="0.8" fill="currentColor" className="text-primary" />
+                  </g>
+                </svg>
+              </div>
+
+              {/* Slider Handle Button */}
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-primary text-primary-foreground p-3 rounded-full shadow-lg">
                 <ChevronLeft size={20} className="inline mr-1" />
                 <ChevronRight size={20} className="inline" />
