@@ -86,17 +86,7 @@ export default function Gallery({ scrollY }: GalleryProps) {
               className="absolute top-0 bottom-0 w-1 bg-primary cursor-col-resize group-hover:w-2 transition-all"
               style={{ left: `${sliderPosition}%` }}
             >
-              {/* Snake wrapping around divider */}
-              <div className="absolute top-1/2 -left-28 w-56 h-40 -translate-y-1/2 animate-snake-wrap">
-                <img
-                  src="https://cdn.builder.io/api/v1/image/assets%2Fb0ceac0ba35043d391ca9de683e114b6%2Fdc44623aa4454ca48dc63fcf4926a4f9?format=webp&width=400"
-                  alt="Gallery Slider Snake"
-                  className="w-full h-full object-contain opacity-75"
-                  style={{ filter: "drop-shadow(2px 3px 6px rgba(0, 0, 0, 0.35))" }}
-                />
-              </div>
-
-              {/* Slider Handle Button */}
+                {/* Slider Handle Button */}
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-primary text-primary-foreground p-3 rounded-full shadow-lg">
                 <ChevronLeft size={20} className="inline mr-1" />
                 <ChevronRight size={20} className="inline" />
