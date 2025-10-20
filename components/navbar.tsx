@@ -21,14 +21,11 @@ export default function Navbar({ scrollY }: NavbarProps) {
           {/* Logo */}
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 relative">
-              <svg viewBox="0 0 100 100" className="w-full h-full" fill="none">
-                <path
-                  d="M30 40 Q40 30 50 35 Q60 40 65 50 Q70 60 60 70 Q50 75 40 70 Q30 65 25 55"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  className="text-primary"
-                />
-              </svg>
+              <img
+                src="https://cdn.builder.io/api/v1/image/assets%2Fb0ceac0ba35043d391ca9de683e114b6%2Fdc44623aa4454ca48dc63fcf4926a4f9?format=webp&width=200"
+                alt="Local Lakefront Logo - Cottonmouth Snake"
+                className="w-full h-full object-contain"
+              />
             </div>
             <div className="hidden sm:block">
               <h1 className="text-xl font-bold text-primary">Local Lakefront</h1>
@@ -85,12 +82,14 @@ export default function Navbar({ scrollY }: NavbarProps) {
         )}
       </div>
 
-      {/* Decorative Snake on Navbar */}
-      <div className="absolute top-2 right-20 w-16 h-8 opacity-60 animate-snake-sway hidden lg:block">
-        <svg viewBox="0 0 100 50" className="w-full h-full" fill="none">
-          <path d="M10 25 Q30 15 50 25 Q70 35 90 25" stroke="currentColor" strokeWidth="3" className="text-primary" />
-          <circle cx="90" cy="25" r="2" fill="currentColor" className="text-primary" />
-        </svg>
+      {/* Decorative Realistic Snake on Navbar */}
+      <div className="absolute top-0 right-12 w-20 h-20 hidden lg:block animate-snake-shadow-pulse overflow-hidden rounded-lg">
+        <img
+          src="https://cdn.builder.io/api/v1/image/assets%2Fb0ceac0ba35043d391ca9de683e114b6%2Fdc44623aa4454ca48dc63fcf4926a4f9?format=webp&width=250"
+          alt="Navbar Decorative Snake"
+          className="w-full h-full object-contain animate-snake-sway"
+          style={{ filter: "drop-shadow(2px 4px 8px rgba(0, 0, 0, 0.4))" }}
+        />
       </div>
     </nav>
   )

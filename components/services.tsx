@@ -77,16 +77,16 @@ export default function Services({ scrollY }: ServicesProps) {
           })}
         </div>
 
-        {/* Decorative snake between sections */}
-        <div className="mt-20 flex justify-center opacity-30">
-          <svg viewBox="0 0 200 100" className="w-48 h-24" fill="none">
-            <path
-              d="M20 50 Q50 30 80 50 Q110 70 140 50 Q170 30 200 50"
-              stroke="currentColor"
-              strokeWidth="3"
-              className="text-primary"
+        {/* Decorative Realistic Snake Between Sections */}
+        <div className="mt-24 flex justify-center">
+          <div className="w-80 h-56 animate-snake-wrap">
+            <img
+              src="https://cdn.builder.io/api/v1/image/assets%2Fb0ceac0ba35043d391ca9de683e114b6%2Fdc44623aa4454ca48dc63fcf4926a4f9?format=webp&width=600"
+              alt="Services Section Snake Divider"
+              className="w-full h-full object-contain opacity-70"
+              style={{ filter: "drop-shadow(2px 4px 8px rgba(0, 0, 0, 0.35))" }}
             />
-          </svg>
+          </div>
         </div>
       </div>
     </section>
