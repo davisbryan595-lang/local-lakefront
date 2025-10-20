@@ -28,11 +28,11 @@ export default function Hero({ scrollY }: HeroProps) {
       <div className="relative h-full flex flex-col items-center justify-center text-center px-4 z-10">
         {/* Logo */}
         <div className="mb-8 animate-float">
-          <div className="w-32 h-32 mx-auto rounded-xl overflow-hidden shadow-lg">
+          <div className="w-40 h-40 mx-auto">
             <img
-              src="https://images.pexels.com/photos/5497576/pexels-photo-5497576.jpeg?w=400&q=80"
-              alt="Local Lakefront Logo - Realistic Snake"
-              className="w-full h-full object-cover"
+              src="https://cdn.builder.io/api/v1/image/assets%2Fb0ceac0ba35043d391ca9de683e114b6%2Fdc44623aa4454ca48dc63fcf4926a4f9?format=webp&width=500"
+              alt="Local Lakefront Logo - Cottonmouth Snake"
+              className="w-full h-full object-contain"
             />
           </div>
         </div>
