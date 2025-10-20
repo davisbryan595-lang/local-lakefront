@@ -21,14 +21,11 @@ export default function Navbar({ scrollY }: NavbarProps) {
           {/* Logo */}
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 relative">
-              <svg viewBox="0 0 100 100" className="w-full h-full" fill="none">
-                <path
-                  d="M30 40 Q40 30 50 35 Q60 40 65 50 Q70 60 60 70 Q50 75 40 70 Q30 65 25 55"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  className="text-primary"
-                />
-              </svg>
+              <img
+                src="https://cdn.builder.io/api/v1/image/assets%2Fb0ceac0ba35043d391ca9de683e114b6%2F0eb719de4c4b4f35a41ea691b15b9e8c?format=webp&width=200"
+                alt="Local Lakefront Logo"
+                className="w-full h-full object-cover"
+              />
             </div>
             <div className="hidden sm:block">
               <h1 className="text-xl font-bold text-primary">Local Lakefront</h1>
