@@ -77,16 +77,76 @@ export default function Services({ scrollY }: ServicesProps) {
           })}
         </div>
 
-        {/* Decorative snake between sections */}
-        <div className="mt-20 flex justify-center opacity-30">
-          <svg viewBox="0 0 200 100" className="w-48 h-24" fill="none">
-            <path
-              d="M20 50 Q50 30 80 50 Q110 70 140 50 Q170 30 200 50"
-              stroke="currentColor"
-              strokeWidth="3"
-              className="text-primary"
-            />
-          </svg>
+        {/* Decorative Realistic Snake Between Sections */}
+        <div className="mt-24 flex justify-center">
+          <div className="w-64 h-32">
+            <svg viewBox="0 0 240 120" className="w-full h-full" fill="none" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="servicesSnakeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#2d5a5a" />
+                  <stop offset="35%" stopColor="#3d6b6b" />
+                  <stop offset="65%" stopColor="#2d5a5a" />
+                  <stop offset="100%" stopColor="#1a3a3a" />
+                </linearGradient>
+                <filter id="servicesSnakeShadow">
+                  <feGaussianBlur in="SourceAlpha" stdDeviation="2.5" />
+                  <feOffset dx="1.5" dy="3" result="offsetblur" />
+                  <feComponentTransfer>
+                    <feFuncA type="linear" slope="0.35" />
+                  </feComponentTransfer>
+                  <feMerge>
+                    <feMergeNode />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              {/* Coiled snake body divider */}
+              <g filter="url(#servicesSnakeShadow)" className="animate-snake-wrap">
+                {/* First coil */}
+                <path d="M 20 60 Q 40 40 60 50 Q 75 58 70 75 Q 60 85 45 78 Q 30 72 25 60"
+                  fill="url(#servicesSnakeGrad)" opacity="0.92" />
+
+                {/* Second coil */}
+                <path d="M 65 50 Q 85 35 105 48 Q 118 58 113 75 Q 103 88 90 82 Q 75 76 70 65"
+                  fill="url(#servicesSnakeGrad)" opacity="0.90" />
+
+                {/* Third coil into head */}
+                <path d="M 110 50 Q 130 38 150 52 Q 165 62 160 80 Q 150 92 135 85 Q 120 78 115 65"
+                  fill="url(#servicesSnakeGrad)" opacity="0.88" />
+
+                {/* Head section */}
+                <g className="animate-snake-head-sway" style={{ transformOrigin: "175px 55px" }}>
+                  <ellipse cx="175" cy="55" rx="10" ry="8" fill="url(#servicesSnakeGrad)" opacity="0.96" />
+
+                  {/* Head details */}
+                  <path d="M 172 52 Q 175 50 178 52" stroke="currentColor" strokeWidth="0.5" className="text-primary/40" />
+
+                  {/* Eye with blink */}
+                  <g className="animate-snake-eye-blink">
+                    <circle cx="182" cy="53" r="1.2" fill="currentColor" className="text-primary" />
+                    <circle cx="182" cy="53" r="0.4" fill="white" />
+                  </g>
+                </g>
+
+                {/* Tail flowing */}
+                <g className="animate-snake-tail-wag" style={{ transformOrigin: "20px 60px" }}>
+                  <path d="M 20 58 Q 10 50 2 35" stroke="url(#servicesSnakeGrad)" strokeWidth="2.2" opacity="0.80" />
+                  <path d="M 22 62 Q 12 55 5 42" stroke="url(#servicesSnakeGrad)" strokeWidth="1.5" opacity="0.60" />
+                </g>
+              </g>
+
+              {/* Body texture details */}
+              <g opacity="0.15">
+                <circle cx="40" cy="50" r="1.2" fill="currentColor" className="text-primary" />
+                <circle cx="60" cy="52" r="1.1" fill="currentColor" className="text-primary" />
+                <circle cx="85" cy="48" r="1.2" fill="currentColor" className="text-primary" />
+                <circle cx="105" cy="50" r="1.1" fill="currentColor" className="text-primary" />
+                <circle cx="130" cy="48" r="1.2" fill="currentColor" className="text-primary" />
+                <circle cx="150" cy="55" r="1" fill="currentColor" className="text-primary" />
+              </g>
+            </svg>
+          </div>
         </div>
       </div>
     </section>
