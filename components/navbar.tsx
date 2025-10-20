@@ -82,15 +82,6 @@ export default function Navbar({ scrollY }: NavbarProps) {
         )}
       </div>
 
-      {/* Decorative Realistic Snake on Navbar */}
-      <div className="absolute top-0 right-12 w-20 h-20 hidden lg:block animate-snake-shadow-pulse overflow-hidden rounded-lg">
-        <img
-          src="https://cdn.builder.io/api/v1/image/assets%2Fb0ceac0ba35043d391ca9de683e114b6%2Fdc44623aa4454ca48dc63fcf4926a4f9?format=webp&width=250"
-          alt="Navbar Decorative Snake"
-          className="w-full h-full object-contain animate-snake-sway"
-          style={{ filter: "drop-shadow(2px 4px 8px rgba(0, 0, 0, 0.4))" }}
-        />
-      </div>
     </nav>
   )
 }
