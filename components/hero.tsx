@@ -84,21 +84,92 @@ export default function Hero({ scrollY }: HeroProps) {
         </div>
       </div>
 
-      {/* Animated Snake at Bottom */}
-      <div className="absolute bottom-0 left-0 right-0 h-24 overflow-hidden z-20">
+      {/* Enhanced Animated Realistic Snake at Bottom */}
+      <div className="absolute bottom-0 left-0 right-0 h-28 overflow-hidden z-20">
         <svg
-          viewBox="0 0 1000 100"
-          className="w-full h-full animate-snake-slither"
-          preserveAspectRatio="none"
+          viewBox="0 0 1200 120"
+          className="w-full h-full"
+          preserveAspectRatio="xMidYMid slice"
           fill="none"
         >
-          <path
-            d="M0 50 Q50 30 100 50 Q150 70 200 50 Q250 30 300 50 Q350 70 400 50 Q450 30 500 50 Q550 70 600 50 Q650 30 700 50 Q750 70 800 50 Q850 30 900 50 Q950 70 1000 50"
-            stroke="currentColor"
-            strokeWidth="8"
-            className="text-primary opacity-40"
-          />
-          <circle cx="1000" cy="50" r="4" fill="currentColor" className="text-primary" />
+          <defs>
+            <linearGradient id="heroSnakeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#3d6b6b" />
+              <stop offset="40%" stopColor="#2d5a5a" />
+              <stop offset="70%" stopColor="#3d6b6b" />
+              <stop offset="100%" stopColor="#1a3a3a" />
+            </linearGradient>
+            <filter id="heroSnakeShadow">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="3" />
+              <feOffset dx="2" dy="4" result="offsetblur" />
+              <feComponentTransfer>
+                <feFuncA type="linear" slope="0.4" />
+              </feComponentTransfer>
+              <feMerge>
+                <feMergeNode />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          {/* Main sinuous snake body - flowing across hero */}
+          <g filter="url(#heroSnakeShadow)">
+            {/* Body outline with organic curves */}
+            <path
+              d="M0 60 Q80 35 160 55 Q240 75 320 45 Q400 25 480 65 Q560 85 640 50 Q720 30 800 70 Q880 90 960 55 Q1040 35 1120 75 L1200 70 L1200 90 Q1040 65 960 75 Q880 100 800 85 Q720 60 640 75 Q560 105 480 85 Q400 50 320 70 Q240 95 160 75 Q80 55 0 80 Z"
+              fill="url(#heroSnakeGrad)"
+              opacity="0.9"
+            />
+
+            {/* Body texture details */}
+            <path
+              d="M0 65 Q80 40 160 60 Q240 80 320 50 Q400 30 480 70 Q560 90 640 55 Q720 35 800 75 Q880 95 960 60 Q1040 40 1120 80"
+              stroke="currentColor"
+              strokeWidth="1"
+              className="text-primary/20"
+              opacity="0.5"
+            />
+
+            {/* Head with detailed features */}
+            <g className="animate-snake-head-sway" style={{ transformOrigin: "1140px 70px" }}>
+              <ellipse cx="1140" cy="70" rx="12" ry="10" fill="url(#heroSnakeGrad)" opacity="0.98" />
+
+              {/* Head texture lines */}
+              <path d="M 1135 65 Q 1140 63 1145 65" stroke="currentColor" strokeWidth="0.6" className="text-primary/40" />
+              <path d="M 1135 72 Q 1140 74 1145 72" stroke="currentColor" strokeWidth="0.6" className="text-primary/30" />
+
+              {/* Dynamic eye with blink */}
+              <g className="animate-snake-eye-blink">
+                <circle cx="1148" cy="68" r="2" fill="currentColor" className="text-primary" />
+                <circle cx="1148" cy="68" r="0.7" fill="white" />
+              </g>
+
+              {/* Mouth detail */}
+              <path d="M 1152 72 Q 1154 74 1152 76" stroke="currentColor" strokeWidth="0.5" className="text-primary/70" />
+            </g>
+
+            {/* Tail with fluid motion */}
+            <g className="animate-snake-tail-wag" style={{ transformOrigin: "0px 60px" }}>
+              <path d="M 0 55 Q -15 45 -25 30 Q -30 20 -28 8" stroke="url(#heroSnakeGrad)" strokeWidth="4" opacity="0.8" />
+              <path d="M 0 65 Q -10 58 -20 48" stroke="url(#heroSnakeGrad)" strokeWidth="2" opacity="0.5" />
+            </g>
+          </g>
+
+          {/* Scale pattern texture overlay */}
+          <g opacity="0.12">
+            <circle cx="160" cy="55" r="1.5" fill="currentColor" className="text-primary" />
+            <circle cx="240" cy="45" r="1.4" fill="currentColor" className="text-primary" />
+            <circle cx="320" cy="60" r="1.5" fill="currentColor" className="text-primary" />
+            <circle cx="400" cy="50" r="1.3" fill="currentColor" className="text-primary" />
+            <circle cx="480" cy="65" r="1.5" fill="currentColor" className="text-primary" />
+            <circle cx="560" cy="55" r="1.4" fill="currentColor" className="text-primary" />
+            <circle cx="640" cy="60" r="1.5" fill="currentColor" className="text-primary" />
+            <circle cx="720" cy="50" r="1.3" fill="currentColor" className="text-primary" />
+            <circle cx="800" cy="70" r="1.5" fill="currentColor" className="text-primary" />
+            <circle cx="880" cy="60" r="1.4" fill="currentColor" className="text-primary" />
+            <circle cx="960" cy="65" r="1.5" fill="currentColor" className="text-primary" />
+            <circle cx="1040" cy="55" r="1.3" fill="currentColor" className="text-primary" />
+          </g>
         </svg>
       </div>
     </section>
