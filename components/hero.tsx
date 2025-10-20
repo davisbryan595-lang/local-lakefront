@@ -28,28 +28,13 @@ export default function Hero({ scrollY }: HeroProps) {
       <div className="relative h-full flex flex-col items-center justify-center text-center px-4 z-10">
         {/* Logo */}
         <div className="mb-8 animate-float">
-          <svg viewBox="0 0 200 200" className="w-32 h-32 mx-auto" fill="none">
-            <defs>
-              <linearGradient id="snakeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="rgb(85, 239, 196)" />
-                <stop offset="100%" stopColor="rgb(45, 212, 191)" />
-              </linearGradient>
-            </defs>
-            {/* Snake body */}
-            <path
-              d="M50 80 Q70 60 90 70 Q110 80 100 100 Q90 120 70 110 Q50 100 50 80"
-              fill="url(#snakeGradient)"
-              opacity="0.9"
+          <div className="w-32 h-32 mx-auto">
+            <img
+              src="https://cdn.builder.io/api/v1/image/assets%2Fb0ceac0ba35043d391ca9de683e114b6%2F0eb719de4c4b4f35a41ea691b15b9e8c?format=webp&width=400"
+              alt="Local Lakefront Logo"
+              className="w-full h-full object-contain"
             />
-            <path
-              d="M100 100 Q120 90 140 100 Q150 110 140 130 Q120 140 100 130"
-              fill="url(#snakeGradient)"
-              opacity="0.8"
-            />
-            {/* Head */}
-            <circle cx="140" cy="100" r="8" fill="url(#snakeGradient)" />
-            <circle cx="143" cy="98" r="2" fill="white" />
-          </svg>
+          </div>
         </div>
 
         {/* Text */}
