@@ -70,13 +70,13 @@ export default function Hero({ scrollY }: HeroProps) {
       </div>
 
       {/* Enhanced Animated Realistic Snake at Bottom */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 overflow-hidden z-20 flex items-center">
-        <div className="w-full h-full relative animate-snake-slither">
+      <div className="absolute bottom-0 left-0 right-0 h-40 overflow-hidden z-20 flex items-center justify-center">
+        <div className="w-56 h-56 relative animate-snake-slither">
           <img
-            src="https://cdn.builder.io/api/v1/image/assets%2Fb0ceac0ba35043d391ca9de683e114b6%2F0eb719de4c4b4f35a41ea691b15b9e8c?format=webp&width=600"
-            alt="Decorative Snake"
-            className="h-full object-contain opacity-70"
-            style={{ filter: "drop-shadow(2px 4px 8px rgba(0, 0, 0, 0.4))" }}
+            src="https://images.pexels.com/photos/5497576/pexels-photo-5497576.jpeg?w=600&q=80"
+            alt="Hero Section Snake"
+            className="w-full h-full object-cover opacity-75 rounded-lg"
+            style={{ filter: "drop-shadow(3px 6px 12px rgba(0, 0, 0, 0.5))" }}
           />
         </div>
       </div>
